@@ -52,7 +52,7 @@ function run(rows, key, W, h, lag) {
   return { pairs, margin: pairs ? gross / pairs - FEE : null };
 }
 
-for (const [asset, file, W, hs] of [['XAU', 'capture/spreads-xau.csv.gz', 12, [6.1, 8, 10, 12]], ['SPY', 'capture/spreads-spy.csv.gz', 3, [7, 10, 14]]]) {
+for (const [asset, file, W, hs] of [['XAU', 'capture/spreads-xau.csv.gz', 6, [6, 8, 10, 12]], ['SPY', 'capture/spreads-spy.csv.gz', 3, [7, 10, 14]]]) {
   const rows = series(file, asset);
   const w = rows.map((r) => r.widthBps).sort((a, b) => a - b);
   const sd = (k) => { const d = rows.map((r) => r[k] - r.libro); const m = d.reduce((a, b) => a + b) / d.length; return Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / d.length); };

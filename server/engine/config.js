@@ -135,13 +135,13 @@ export const SPREAD_DEFAULTS = {
   maxAdverseFundingApr: 30, // no abre si el funding neto a nuestro cargo supera este APR % (anualizado)
   slippageAlertBps: 5, // avisa si lo capturado de verdad queda más de X pb por debajo de lo estimado al decidir
   rule: 'percentile', // 'percentile' (entrada por percentil, cierre al objetivo) o 'bands' (bandas adaptables con vuelta, ver spread-arb.js)
-  bandWindowH: 12, // bandas: horas de la mediana móvil de la diferencia de precios
-  bandHalfBps: 6.1, // bandas: distancia desde la mediana a cada banda, en pb del precio (2,5 USD con el oro a 4075)
-  bandMaxWidthBps: 3.7, // bandas: no opera si la suma de las dos horquillas supera esto (fines de semana, libro vacío)
-  bandTolBps: 1.5, // bandas: lo que puede empeorar el precio de TxFlow desde la señal; más allá la orden no se ejecuta
-  bandPersistS: 2, // bandas: segundos que la señal debe cumplirse sin interrupción antes de abrir o cerrar por banda (0 = al instante)
+  bandWindowH: 6, // bandas: horas de la mediana móvil de la diferencia de precios
+  bandHalfBps: 10, // bandas: distancia desde la mediana a cada banda, en pb del precio
+  bandMaxWidthBps: 5, // bandas: no opera si la suma de las dos horquillas supera esto (fines de semana, libro vacío)
+  bandTolBps: 2, // bandas: lo que puede empeorar el precio de TxFlow desde la señal; más allá la orden no se ejecuta
+  bandPersistS: 3, // bandas: segundos que la señal debe cumplirse sin interrupción antes de abrir o cerrar por banda (0 = al instante)
   bandMaxCostBps: 5, // bandas: coste esperado máximo de un ciclo (entrada + salida en la banda contraria − comisiones), en pb del
-  //                    nocional; 0 = solo ciclos que esperan cubrir comisiones (con ±6,1 pb casi nunca: el farmeo se para)
+  //                    nocional; 0 = solo ciclos que esperan cubrir comisiones (con bandas estrechas casi nunca: el farmeo se para)
   bandFundingBias: false, // bandas: sesgo de funding (solo entra en la dirección que cobra funding; ver spread-arb.js). Apagado = simétrico como siempre
   bandFundingMinApr: 3, // bandas: una dirección está «financiada» si cobra al menos este APR % de funding neto
   bandUnfundedHalfBps: 0, // bandas: distancia a la banda para ENTRAR en la dirección sin funding (pb); 0 = nunca entra en ella

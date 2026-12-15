@@ -26,11 +26,11 @@ for (const [asset, v] of by) {
     if (k && k !== side) { if (side) cross += 1; side = k; }
   });
   const days = (v.at(-1).ts - v[0].ts) / 864e5 || 1;
-  out.push({ asset, n: v.length, oscila: q(gap, 0.9) - q(gap, 0.1), horq: med(width), idas: cross / days, fondo: med(depth), usable: width.filter((w) => w <= 3.7).length / width.length * 100 });
+  out.push({ asset, n: v.length, oscila: q(gap, 0.9) - q(gap, 0.1), horq: med(width), idas: cross / days, fondo: med(depth), usable: width.filter((w) => w <= 5).length / width.length * 100 });
 }
 out.sort((a, b) => b.idas - a.idas);
 console.log('filas', rows.length, 'activos', by.size, rows.length ? `${new Date(rows[0].ts).toISOString()} ...` : '');
-console.log('activo | muestras | oscila pb | horq pb | idas/dia | fondo USD | % tiempo con horq <= 3,7 pb');
+console.log('activo | muestras | oscila pb | horq pb | idas/dia | fondo USD | % tiempo con horq <= 5 pb');
 for (const r of out) console.log([r.asset, r.n, r.oscila.toFixed(1), r.horq.toFixed(1), r.idas.toFixed(1), r.fondo.toFixed(0), r.usable.toFixed(0)].join(' | '));
 db.close();
 NODE

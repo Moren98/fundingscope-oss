@@ -1349,7 +1349,7 @@ test('daily cost reset reopens the shared loss budget without changing its confi
 // ---------- regla de bandas adaptables ----------
 
 test('bands: without half a window of history there is no center and no trade', async () => {
-  const s = setup({ cfg: { rule: 'bands', bandWindowH: 20, bandHalfBps: 6.18, bandMaxWidthBps: 3.7, bandTolBps: 1.5 } });
+  const s = setup({ cfg: { rule: 'bands', bandWindowH: 20, bandHalfBps: 6.18, bandMaxWidthBps: 3.5, bandTolBps: 1.4 } });
   // 7 h of history: past the 6 h data gate, but under half of the 20 h window
   const n = Math.floor(7 * HOUR / 10_000);
   for (let i = 0; i < n; i++) push(s, -0.1, -0.1, s.clock.t - 10_000 - (n - 1 - i) * 10_000);
@@ -1359,7 +1359,7 @@ test('bands: without half a window of history there is no center and no trade', 
   assert.equal(s.calls.openPair.length, 0);
 });
 
-const BANDS = { rule: 'bands', bandWindowH: 12, bandHalfBps: 6.18, bandMaxWidthBps: 3.7, bandTolBps: 1.5, bandPersistS: 0 };
+const BANDS = { rule: 'bands', bandWindowH: 12, bandHalfBps: 6.18, bandMaxWidthBps: 3.5, bandTolBps: 1.4, bandPersistS: 0 };
 // libro base de push(): diferencia de medios 3,395 USD. Solo RISEx se mueve: TxFlow sigue donde están los dobles.
 const pushGap = (s, { rb, ra, ts = s.clock.t, tb = 4046.75, ta = 4047.41 }) => s.store.insertSpread({ asset: 'XAU', ts, buyRisexPct: 0, sellRisexPct: 0, risexBid: rb, risexAsk: ra, txflowBid: tb, txflowAsk: ta });
 const low = (s) => pushGap(s, { rb: 4047.7, ra: 4048.1 }); // diferencia 0,82 <= 3,395 - 2,5
@@ -1378,20 +1378,20 @@ const bandSetup = async (cfg = {}, opts = {}) => {
 
 test('bandSignal: lado por la diferencia de medios, y nada con el libro ancho', () => {
   const row = (rb, ra, tb = 4000, ta = 4000.2) => ({ risexBid: rb, risexAsk: ra, txflowBid: tb, txflowAsk: ta });
-  const cfg = { bandHalfBps: 6.25, bandMaxWidthBps: 3.7 };
+  const cfg = { bandHalfBps: 6.25, bandMaxWidthBps: 3.5 };
   near(midGapUsd(row(4006, 4006.2)), 6);
   near(bookWidthUsd(row(4006, 4006.2)), 0.4);
   assert.equal(bandSignal(row(4006, 4006.2), 6, cfg), null);
   assert.equal(bandSignal(row(4003.4, 4003.6), 6, cfg), 'buyRisex');
   assert.equal(bandSignal(row(4008.6, 4008.8), 6, cfg), 'sellRisex');
-  assert.equal(bandSignal(row(4003, 4004.6), 6, cfg), null, 'horquilla 1,8 USD = 4,5 pb > 3,7');
+  assert.equal(bandSignal(row(4003, 4004.6), 6, cfg), null, 'horquilla 1,8 USD = 4,5 pb > 3,5');
   assert.equal(bandSignal(row(4003.4, 4003.6), NaN, cfg), null);
 });
 
 test('pata maker: el filtro de ancho mira cada libro por separado y el coste no cobra la horquilla de RISEx; a taker, como siempre', () => {
-  // XAG típico: TxFlow 2 ticks (0,02 USD sobre ~50 = 4 pb); aquí, a escala de XAU: TxFlow 1,0 pb, RISEx 3,0 pb -> suma 4,0 > 3,7
+  // XAG típico: TxFlow 2 ticks (0,02 USD sobre ~50 = 4 pb); aquí, a escala de XAU: TxFlow 1,0 pb, RISEx 3,0 pb -> suma 4,0 > 3,5
   const row = (rb, ra, tb = 4000, ta = 4000.4) => ({ risexBid: rb, risexAsk: ra, txflowBid: tb, txflowAsk: ta });
-  const cfg = { bandHalfBps: 6.25, bandMaxWidthBps: 3.7 };
+  const cfg = { bandHalfBps: 6.25, bandMaxWidthBps: 3.5 };
   const r = row(4002.7, 4003.9); // medio RISEx 4003,3; TxFlow 4000,2 -> diferencia 3,1 USD
   assert.equal(bookTooWide(r, cfg), true, 'a taker la suma (1,6 USD = 4,0 pb) no cabe');
   assert.equal(bookTooWide(r, cfg, { maker: true }), false, 'con maker cada libro cabe (RISEx 3,0 pb, TxFlow 1,0 pb)');
@@ -1412,8 +1412,8 @@ test('bandCenter es la mediana de la diferencia y firstLegLimit el peor precio e
   near(bandCenter([r(1), r(9), r(3)]), 3);
   assert.ok(Number.isNaN(bandCenter([])));
   const b = { risexBid: 4000, risexAsk: 4001, txflowBid: 4000, txflowAsk: 4001 };
-  near(firstLegLimit('buyRisex', b, 1.5), 4000 - 1.5 * 4000.5 / 1e4); // vende en TxFlow
-  near(firstLegLimit('sellRisex', b, 1.5), 4001 + 1.5 * 4000.5 / 1e4); // compra en TxFlow
+  near(firstLegLimit('buyRisex', b, 1.4), 4000 - 1.4 * 4000.5 / 1e4); // vende en TxFlow
+  near(firstLegLimit('sellRisex', b, 1.4), 4001 + 1.4 * 4000.5 / 1e4); // compra en TxFlow
   const cheap = { risexBid: 52, risexAsk: 52.02, txflowBid: 52, txflowAsk: 52.02 }; // los pb valen para cualquier precio
   near(firstLegLimit('buyRisex', cheap, 10), 52 - 10 * 52.01 / 1e4);
 });
@@ -1465,7 +1465,7 @@ test('bandas: abre con TxFlow primero y limite en la banda baja', async () => {
   const o = s.calls.openPair[0];
   assert.equal(o.first, 'txflow');
   assert.equal(o.longVenue, 'risex');
-  near(o.limitPx, 4046.75 - 1.5 * 4047.49 / 1e4);
+  near(o.limitPx, 4046.75 - 1.4 * 4047.49 / 1e4);
   assert.equal(s.strat.status('XAU').cycle.direction, 'buyRisex');
   near(s.fx.state.position, -0.01);
   near(s.fr.state.position, 0.01);
@@ -1489,7 +1489,7 @@ test('bandas: en la banda contraria cierra y reabre al reves en el mismo tick', 
   await s.strat.tick();
   assert.equal(s.calls.closePair.length, 1);
   assert.equal(s.calls.closePair[0].first, 'txflow');
-  near(s.calls.closePair[0].limitPx, 4047.41 + 1.5 * 4050.39 / 1e4);
+  near(s.calls.closePair[0].limitPx, 4047.41 + 1.4 * 4050.39 / 1e4);
   assert.equal(s.calls.openPair.length, 2);
   assert.equal(s.calls.openPair[1].longVenue, 'txflow');
   assert.equal(s.strat.status('XAU').cycle.direction, 'sellRisex');
@@ -1686,7 +1686,7 @@ test('bandas: la apertura calcula el límite con el libro posterior a la lectura
   await s.strat.tick();
   assert.ok(read());
   assert.equal(s.calls.openPair.length, 1);
-  near(s.calls.openPair[0].limitPx, 4046.70 - 1.5 * 4047.465 / 1e4);
+  near(s.calls.openPair[0].limitPx, 4046.70 - 1.4 * 4047.465 / 1e4);
 });
 
 test('bandas: si la señal desaparece durante la lectura de margen no hay ciclo ni orden', async () => {
@@ -1780,15 +1780,21 @@ test('bandas: el tope de pérdida no espera persistencia', async () => {
   assert.equal(s.store.cycles('XAU', 'real')[0].reason, 'tope_perdida');
 });
 
-test('bandPersistS: se valida (0-60), llega del entorno y tiene defecto 2', async () => {
+test('bandPersistS: se valida (0-60), llega del entorno y tiene defecto 3', async () => {
   assert.deepEqual(checkCfgPatch({ bandPersistS: 0 }), { bandPersistS: 0 });
   assert.deepEqual(checkCfgPatch({ bandPersistS: 60 }), { bandPersistS: 60 });
   assert.throws(() => checkCfgPatch({ bandPersistS: -1 }), SpreadError);
   assert.throws(() => checkCfgPatch({ bandPersistS: 61 }), SpreadError);
   const { loadConfig } = await import('../../server/engine/config.js');
   const base = { FS_TXFLOW_ACCOUNT: `0x${'2'.repeat(40)}`, FS_TXFLOW_AGENT_KEY: `0x${'ab'.repeat(32)}`, FS_RISEX_ACCOUNT: `0x${'1'.repeat(40)}`, FS_RISEX_SIGNER_KEY: `0x${'cd'.repeat(32)}`, FS_ENGINE_DEV_NOAUTH: '1' };
-  assert.equal(loadConfig(base).spread.defaults.bandPersistS, 2);
+  assert.equal(loadConfig(base).spread.defaults.bandPersistS, 3);
   assert.equal(loadConfig({ ...base, FS_SPREAD_BAND_PERSIST_S: '0' }).spread.defaults.bandPersistS, 0);
+});
+
+test('los valores por defecto de las bandas son neutros: ventana 6 h, ±10 pb, horquilla 5 pb, tolerancia 2 pb, persistencia 3 s', async () => {
+  const { SPREAD_DEFAULTS } = await import('../../server/engine/config.js');
+  const { bandWindowH, bandHalfBps, bandMaxWidthBps, bandTolBps, bandPersistS } = SPREAD_DEFAULTS;
+  assert.deepEqual({ bandWindowH, bandHalfBps, bandMaxWidthBps, bandTolBps, bandPersistS }, { bandWindowH: 6, bandHalfBps: 10, bandMaxWidthBps: 5, bandTolBps: 2, bandPersistS: 3 });
 });
 
 test('tick: dos ticks a la vez del mismo activo son uno solo (no abre dos veces)', async () => {
@@ -1815,7 +1821,7 @@ test('sizedRow: precio medio para el tamaño, peor nivel para el límite, y avis
   assert.equal(short.txflowBid, 4046.75, 'lo que falta se valora al último nivel visto');
   assert.equal(sizedRow(row, { ...depth, ts: 4 }, 0.01), row, 'profundidad de otro tick: la fila tal cual');
   assert.equal(sizedRow(row, null, 0.01), row);
-  near(firstLegLimit('buyRisex', r, 1.5), 4046 - 1.5 * ((r.risexBid + r.risexAsk + r.txflowBid + r.txflowAsk) / 4) / 1e4);
+  near(firstLegLimit('buyRisex', r, 1.4), 4046 - 1.4 * ((r.risexBid + r.risexAsk + r.txflowBid + r.txflowAsk) / 4) / 1e4);
 });
 
 test('bandas: con solo polvo en el mejor nivel de TxFlow no hay señal; con libro de verdad, sí', async () => {
@@ -1828,7 +1834,7 @@ test('bandas: con solo polvo en el mejor nivel de TxFlow no hay señal; con libr
   s.env.depth.XAU.txflow.bids = lv([4046.75, 0.001], [4046.7, 5]);
   await s.strat.tick();
   assert.equal(s.calls.openPair.length, 1, 'con el tamaño a 4046,7 la banda sigue ahí');
-  near(s.calls.openPair[0].limitPx, 4046.7 - 1.5 * ((4047.7 + 4048.1 + s.calls.openPair[0].limitPx * 0 + (4046.75 * 0.001 + 4046.7 * 0.009) / 0.01 + 4047.41) / 4) / 1e4, 'límite desde el peor nivel necesario');
+  near(s.calls.openPair[0].limitPx, 4046.7 - 1.4 * ((4047.7 + 4048.1 + s.calls.openPair[0].limitPx * 0 + (4046.75 * 0.001 + 4046.7 * 0.009) / 0.01 + 4047.41) / 4) / 1e4, 'límite desde el peor nivel necesario');
 });
 
 // ---- bandas con pata maker en RISEx ----

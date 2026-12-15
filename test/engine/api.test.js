@@ -226,11 +226,11 @@ test('devNoAuth only answers requests whose Host and Origin are loopback (DNS re
 test('POST /api/spread/config accepts the bands rule and its parameters', async (t) => {
   const s = await setup({ makeSpread: (d) => createSpreadArb({ ...d, registry, collector: { fresh: () => true }, limits: { maxLegNotionalUsd: 1000 }, config: { assets: ['XAU'] } }) });
   t.after(s.close);
-  const r = await s.call('POST', '/api/spread/config', { body: { asset: 'XAU', rule: 'bands', bandWindowH: 3, bandHalfBps: 6, bandMaxWidthBps: 3.7, bandTolBps: 1.5 } });
+  const r = await s.call('POST', '/api/spread/config', { body: { asset: 'XAU', rule: 'bands', bandWindowH: 4, bandHalfBps: 7, bandMaxWidthBps: 4.5, bandTolBps: 2.5 } });
   assert.equal(r.status, 200, r.text);
   assert.equal(r.json.cfg.rule, 'bands');
-  assert.equal(r.json.cfg.bandWindowH, 3);
-  assert.equal(r.json.cfg.bandHalfBps, 6);
+  assert.equal(r.json.cfg.bandWindowH, 4);
+  assert.equal(r.json.cfg.bandHalfBps, 7);
   assert.equal((await s.call('POST', '/api/spread/config', { body: { asset: 'XAU', rule: 'otra' } })).status, 422);
 });
 
@@ -778,7 +778,7 @@ test('config changes size, target, percentile and caps; invalid values are 422 a
   t.after(s.close);
   const ok = await s.call('POST', '/api/spread/config', { body: { asset: 'XAU', size: 0.02, targetPct: 75, percentile: 95, maxLossPct: 2, maxCycleHours: 6, minHours: 4, closeOnMaxHours: true } });
   assert.equal(ok.status, 200, ok.text);
-  assert.deepEqual(ok.json.cfg, { size: 0.02, targetPct: 75, percentile: 95, minHours: 4, maxCycleHours: 6, closeOnMaxHours: true, maxLossPct: 2, slippageAlertBps: 5, maxAdverseFundingApr: 30, useMaker: false, evFilter: false, evPercentile: 75, maxDailyCostUsd: 0, rule: 'percentile', bandWindowH: 12, bandHalfBps: 6.1, bandMaxWidthBps: 3.7, bandTolBps: 1.5, bandPersistS: 2, bandMaxCostBps: 5, bandFundingBias: false, bandFundingMinApr: 3, bandUnfundedHalfBps: 0, lossConfirmS: 90, lossMaxWidthBps: 10, lossTolBps: 10, lossLimitS: 300, volPauseWidthBps: 20, volPauseMoveBps: 30, volPauseS: 120 });
+  assert.deepEqual(ok.json.cfg, { size: 0.02, targetPct: 75, percentile: 95, minHours: 4, maxCycleHours: 6, closeOnMaxHours: true, maxLossPct: 2, slippageAlertBps: 5, maxAdverseFundingApr: 30, useMaker: false, evFilter: false, evPercentile: 75, maxDailyCostUsd: 0, rule: 'percentile', bandWindowH: 6, bandHalfBps: 10, bandMaxWidthBps: 5, bandTolBps: 2, bandPersistS: 3, bandMaxCostBps: 5, bandFundingBias: false, bandFundingMinApr: 3, bandUnfundedHalfBps: 0, lossConfirmS: 90, lossMaxWidthBps: 10, lossTolBps: 10, lossLimitS: 300, volPauseWidthBps: 20, volPauseMoveBps: 30, volPauseS: 120 });
   assert.equal(s.store.getSetting('spread:XAU').cfg.percentile, 95);
   for (const bad of [{ size: 0 }, { size: 'a' }, { targetPct: -5 }, { percentile: 20 }, { percentile: 100 }, { minHours: 100 }, { maxLossPct: 0 }, { closeOnMaxHours: 1 }, { slippageAlertBps: -1 }, { maxAdverseFundingApr: -1 }, { nope: 1 }, {}]) {
     const r = await s.call('POST', '/api/spread/config', { body: { asset: 'XAU', ...bad } });

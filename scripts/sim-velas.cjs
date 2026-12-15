@@ -98,18 +98,18 @@ for (const r of out.filter((x) => !x.skip).sort((p, q) => usdDay(q.b) - usdDay(p
 }
 for (const r of out.filter((x) => x.skip)) console.log(r.asset.padEnd(8), r.skip);
 
-// XAU con la regla desplegada, por tramos de 30 días: ¿los 4 días del backtest eran representativos?
+// XAU con una regla de ejemplo (±10 pb, mediana de 6 h), por tramos de 30 días: ¿un backtest corto es representativo?
 if (assets.includes('XAU')) {
   const rows = load('XAU');
-  const c = centers(rows, 12);
-  console.log('\nXAU ±6,1 pb / 12 h por tramos');
+  const c = centers(rows, 6);
+  console.log('\nXAU ±10 pb / 6 h por tramos');
   console.log('tramo        pares margen  vol/día coste pb  $/día');
   const t0 = rows[0].ts;
   for (let t = t0; t < rows.at(-1).ts; t += 30 * DAY) {
     const from = rows.findIndex((r) => r.ts >= t);
     let to = rows.findIndex((r) => r.ts >= t + 30 * DAY);
     if (to < 0) to = rows.length;
-    const r = run(rows, c, 6.1, from, to);
+    const r = run(rows, c, 10, from, to);
     console.log(`${new Date(t).toISOString().slice(0, 10)} ${String(r.pairs).padStart(7)} ${f(r.margin).padStart(6)} ${k(r.volDay).padStart(8)} ${f(costOf(r.margin)).padStart(8)} ${f(usdDay(r), 1).padStart(6)}`);
   }
   for (const h of GRID_H) {
