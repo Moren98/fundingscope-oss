@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Motor de farming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body data-view="estado" data-mode="boot">
+<div class="crt">
+<header class="m-bar">
+  <span class="logo">FARMING</span><span class="sub">MOTOR · RISEX ⇄ TXFLOW</span>
+  <span class="dev-tag" id="devTag" hidden>DEV</span>
+  <span class="clock" id="clock">--:--:--</span>
+</header>
+
+<section class="gate" id="gate">
+  <p class="gate-big" id="gateTitle">CARGANDO…</p>
+  <p class="gate-t" id="gateText"></p>
+</section>
+
+<main id="app" hidden>
+<section class="view" id="vEstado" aria-live="polite">
+  <div id="reminders"></div>
+  <div class="m-ledger" id="ledger"></div>
+  <div id="boosts"></div>
+  <div class="m-note" id="pnlNote"></div>
+  <div class="m-sect"><span>ACTIVOS · BOT / MANUAL / EXTERNA</span></div>
+  <div id="assets"></div>
+  <div class="m-sect"><span>OPERACIONES ABIERTAS</span></div>
+  <div id="ops"></div>
+  <div class="m-sect"><span>CRONOLOGÍA · ÚLTIMAS 20 OPERACIONES</span></div>
+  <div id="opHistory"><div class="empty">CARGANDO…</div></div>
+  <p class="m-note">Las ejecuciones confirmadas por el venue pueden aparecer con retraso. Toca una operación para ver sus órdenes y fills.</p>
+  <div class="danger-zone">
+    <button class="btn-danger" id="closeAll" type="button">■ CERRAR TODO LO DEL BOT</button>
+    <p class="m-note">Cierra solo las posiciones del bot en los dos venues. No toca las manuales ni las externas.</p>
+  </div>
+  <p class="m-note" id="stateNote"></p>
+</section>
+
+<section class="view" id="vFarmeo" aria-live="polite">
+  <div class="m-sect"><span>FARMEO · FILLS REALES DE LOS VENUES</span></div>
+  <div class="m-ledger" id="farmTotal"></div>
+  <div id="farmVenues"></div>
+  <div class="card" id="farmCarry"></div>
+  <div class="m-sect"><span>PROGRESO · VIP 1 DE TXFLOW</span></div>
+  <div class="cyc" id="farmVip"></div>
+  <p class="m-note" id="farmNote"></p>
+</section>
+
+<section class="view" id="vOro" aria-live="polite">
+  <div class="asset-pick" id="oroPick" hidden><label class="inp">ACTIVO<select id="spAsset"></select></label></div>
+  <div class="m-ledger" id="oroLive"></div>
+  <p class="m-note" id="oroWhy"></p>
+  <p class="m-note" id="oroFunding"></p>
+
+  <div class="m-sect"><span>SPREAD · ÚLTIMAS 2 H</span></div>
+  <div class="chart"><svg id="svgSpark" viewBox="0 0 320 96" preserveAspectRatio="none" role="img" aria-label="Spread de las últimas 2 horas"></svg>
+    <div class="legend"><span><i class="ln solid"></i>COMPRAR RISEX</span><span><i class="ln dash"></i>VENDER RISEX</span></div></div>
+
+  <div class="m-sect"><span>ZONAS · DISTRIBUCIÓN 24 H</span></div>
+  <div class="chart"><div class="chart-t">COMPRAR RISEX / VENDER TXFLOW</div>
+    <svg id="svgHistBuy" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Distribución 24 h del spread comprar RISEx"></svg>
+    <div class="axis" id="axisBuy"></div></div>
+  <div class="chart"><div class="chart-t">VENDER RISEX / COMPRAR TXFLOW</div>
+    <svg id="svgHistSell" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Distribución 24 h del spread vender RISEx"></svg>
+    <div class="axis" id="axisSell"></div></div>
+  <p class="m-note">Barra gruesa discontinua = umbral de entrada (percentil). Línea continua = spread ahora.</p>
+
+  <div class="m-sect"><span>CICLO ABIERTO · ENTRADA → OBJETIVO</span></div>
+  <div id="oroCycle"></div>
+  <div class="m-sect"><span>HISTORIAL DE CICLOS</span></div>
+  <div class="cyc" id="oroRealSum"></div>
+  <div id="oroHistory"></div>
+  <div class="m-sect"><span>PAPER · POR OBJETIVO DE COMISIONES</span></div>
+  <div id="oroPaper"></div>
+  <p class="m-note" id="oroNote"></p>
+</section>
+
+<section class="view" id="vCarry" aria-live="polite">
+  <div class="asset-pick" id="cyPick" hidden><label class="inp">ACTIVO<select id="cyAssetSel"></select></label></div>
+  <div class="m-sect"><span>CARRY DE FUNDING · DELTA-NEUTRAL RISEX ↔ TXFLOW</span></div>
+  <div class="card ctl-state" id="cyState"></div>
+  <div class="ctl-btns">
+    <button class="btn" id="cyStart" type="button">▶ ARRANCAR</button>
+    <button class="btn-danger" id="cyStop" type="button">■ PARAR Y CERRAR</button>
+  </div>
+  <div class="result" id="cyResult" hidden></div>
+  <div class="m-sect"><span>FUNDING POR DIRECCIÓN</span></div>
+  <div id="cyFunding"></div>
+  <div id="cyEntry"></div>
+  <div class="m-sect"><span>POSICIÓN ABIERTA</span></div>
+  <div id="cyPos"></div>
+  <div class="m-sect"><span>HISTORIAL Y TOTALES</span></div>
+  <div class="cyc" id="cyTotals"></div>
+  <div id="cyHistory"></div>
+  <div class="m-sect"><span>PAPER · VARIANTES VIRTUALES</span></div>
+  <div id="cyPaper"></div>
+  <div class="m-sect"><span>PARÁMETROS</span></div>
+  <form class="set" id="fCarry" autocomplete="off">
+    <label class="inp">TAMAÑO (por pata)<input name="size" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">CARRY MEDIO 24 H MÍNIMO (APR %)<input name="minApr" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">HORAS DE TENENCIA ESPERADAS<input name="expectedHoldH" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">FACTOR DE SEGURIDAD DE COMISIONES<input name="feeSafety" type="number" inputmode="decimal" min="1" step="any" required></label>
+    <label class="inp">COSTE DE ENTRADA MÁX. (pb)<input name="maxEntryCostBps" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">VENTANA DEL GIRO (h)<input name="flipH" type="number" inputmode="decimal" min="0" max="24" step="any" required></label>
+    <label class="inp">GIRO: CIERRA SI VA EN CONTRA (APR %)<input name="flipApr" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">GIRO FUERTE: CIERRE URGENTE A TAKER (APR %)<input name="flipTakerApr" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">TOPE DE PÉRDIDA DE PRECIO (% nocional)<input name="maxPriceLossPct" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">DURACIÓN MÁXIMA (días)<input name="maxHoldD" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">TOPE DIARIO DE COSTE DEL PAR (USD, 0 = SIN TOPE · suma spread y carry de este activo)<input name="maxDailyCostUsd" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="chk"><input type="checkbox" name="rotate"> ROTAR: AL QUEDAR CUBIERTO, CERRAR Y REABRIR TRAS EL COBRO</label>
+    <label class="chk"><input type="checkbox" name="closeOnMaxHold"> CERRAR AL SUPERAR LA DURACIÓN MÁXIMA</label>
+    <label class="chk"><input type="checkbox" name="useMaker"> SALIDAS NO URGENTES CON PATA MAKER EN RISEX</label>
+    <button class="btn" type="submit">GUARDAR</button>
+  </form>
+  <p class="m-note" id="cyNote"></p>
+  <div class="result" id="cyCfgResult" hidden></div>
+</section>
+
+<section class="view" id="vControl">
+  <div class="m-sect"><span>ESTRATEGIA DE SPREAD</span></div>
+  <div class="card ctl-state" id="ctlState"></div>
+  <div class="ctl-btns">
+    <button class="btn" id="spStart" type="button">▶ ARRANCAR</button>
+    <button class="btn-danger" id="spStop" type="button">■ PARAR Y CERRAR</button>
+  </div>
+  <p class="m-note">Arrancar solo activa la vigilancia: abre cuando el spread entra en zona. Parar CIERRA el ciclo abierto por el ejecutor (las dos patas) y deja la estrategia parada.</p>
+  <div class="result" id="ctlResult" hidden></div>
+  <div class="m-sect"><span>PARÁMETROS</span></div>
+  <form class="set" id="fSpread" autocomplete="off">
+    <label class="inp">TAMAÑO (por pata)<input name="size" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <div class="hint" id="spNotional"></div>
+    <label class="inp">REGLA<select name="rule"><option value="bands">Bandas (mediana ± pb)</option><option value="percentile">Percentiles</option></select></label>
+    <div class="hint" id="spRuleHint"></div>
+    <label class="inp">BANDAS: HORAS DE LA MEDIANA<input name="bandWindowH" type="number" inputmode="decimal" min="0" max="24" step="any" required></label>
+    <label class="inp">BANDAS: DISTANCIA A CADA BANDA (pb)<input name="bandHalfBps" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">BANDAS: HORQUILLA MÁXIMA SUMADA (pb)<input name="bandMaxWidthBps" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">BANDAS: TOLERANCIA DE PRECIO EN TXFLOW (pb)<input name="bandTolBps" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">BANDAS: PERSISTENCIA DE LA SEÑAL (s; 0 = al instante)<input name="bandPersistS" type="number" inputmode="decimal" min="0" max="60" step="any" required></label>
+    <label class="inp">BANDAS: COSTE MÁXIMO ESPERADO POR CICLO (pb del nocional; 0 = solo ciclos que cubren comisiones)<input name="bandMaxCostBps" type="number" inputmode="decimal" min="0" max="100" step="any" required></label>
+    <label class="chk"><input type="checkbox" name="bandFundingBias"> BANDAS: SESGO DE FUNDING (SOLO ENTRA EN LA DIRECCIÓN QUE COBRA FUNDING)</label>
+    <label class="inp">BANDAS: FUNDING MÍNIMO PARA CONSIDERAR UNA DIRECCIÓN FINANCIADA (APR %)<input name="bandFundingMinApr" type="number" inputmode="decimal" min="0" max="1000" step="any" required></label>
+    <label class="inp">BANDAS: DISTANCIA PARA ENTRAR EN LA DIRECCIÓN SIN FUNDING (pb; 0 = NUNCA)<input name="bandUnfundedHalfBps" type="number" inputmode="decimal" min="0" max="1000" step="any" required></label>
+    <label class="inp">OBJETIVO (% de comisiones)<input name="targetPct" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">PERCENTIL DE ENTRADA<input name="percentile" type="number" inputmode="decimal" min="50" max="99.9" step="any" required></label>
+    <label class="inp">HORAS MÍNIMAS DE DATOS<input name="minHours" type="number" inputmode="decimal" min="0" max="24" step="any" required></label>
+    <label class="inp">HORAS MÁX. CON CICLO ABIERTO<input name="maxCycleHours" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">TOPE DE PÉRDIDA POR CICLO (% nocional)<input name="maxLossPct" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">FUNDING EN CONTRA MÁX. (APR %)<input name="maxAdverseFundingApr" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">AVISO SI LO REAL QUEDA POR DEBAJO (pb)<input name="slippageAlertBps" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="chk"><input type="checkbox" name="useMaker"> PATA MAKER EN RISEX AL ABRIR Y AL CERRAR AL OBJETIVO</label>
+    <div class="hint" id="spMakerHint"></div>
+    <label class="inp">TOPE DIARIO DE COSTE DEL PAR (USD, 0 = SIN TOPE)<input name="maxDailyCostUsd" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <label class="inp">PERCENTIL DE SALIDA DEL FILTRO DE VALOR ESPERADO<input name="evPercentile" type="number" inputmode="decimal" min="1" max="99" step="any" required></label>
+    <label class="chk"><input type="checkbox" name="evFilter"> FILTRO DE VALOR ESPERADO: ENTRADA + PERCENTIL DE SALIDA ≥ OBJETIVO × COMISIONES</label>
+    <label class="chk"><input type="checkbox" name="closeOnMaxHours"> CERRAR AL SUPERAR EL MÁX. DE HORAS</label>
+    <button class="btn" type="submit">GUARDAR</button>
+  </form>
+  <p class="m-note">El tamaño nuevo se aplica al próximo ciclo; el objetivo y los topes también al ciclo abierto. El tope por pata del motor (FS_MAX_LEG_NOTIONAL_USD) sigue mandando.</p>
+  <div class="result" id="cfgResult" hidden></div>
+</section>
+
+<section class="view" id="vManual">
+  <div class="seg3" id="mSeg">
+    <button type="button" data-m="pair" class="on">PAR</button><button type="button" data-m="leg">PATA SUELTA</button><button type="button" data-m="close">CERRAR</button>
+  </div>
+
+  <form class="form" id="fPair" data-form="pair" autocomplete="off">
+    <p class="m-note">Abre las dos patas por el ejecutor: misma garantía de cobertura que el bot. Queda marcado como manual.</p>
+    <label class="inp">ACTIVO<select name="asset" class="assetSel" required></select></label>
+    <label class="inp">TAMAÑO<input name="size" type="number" inputmode="decimal" min="0" step="any" required placeholder="0.01"></label>
+    <div class="hint" data-notional></div>
+    <div class="radio2" role="radiogroup" aria-label="Venue largo">
+      <label><input type="radio" name="longVenue" value="risex" checked><span>LARGO RISEX<br><small>corto TxFlow</small></span></label>
+      <label><input type="radio" name="longVenue" value="txflow"><span>LARGO TXFLOW<br><small>corto RISEx</small></span></label>
+    </div>
+    <label class="chk makerOpt" hidden><input type="checkbox" name="maker"> PATA MAKER EN RISEX (post-only; tarda hasta ~1 min)</label>
+    <button class="btn" type="submit">ABRIR PAR</button>
+  </form>
+
+  <form class="form" id="fLeg" data-form="leg" autocomplete="off" hidden>
+    <p class="m-note">Una sola pata, sin cobertura. Queda marcada como manual.</p>
+    <label class="inp">ACTIVO<select name="asset" class="assetSel" required></select></label>
+    <div class="radio2" role="radiogroup" aria-label="Venue">
+      <label><input type="radio" name="venue" value="risex" checked><span>RISEX</span></label>
+      <label><input type="radio" name="venue" value="txflow"><span>TXFLOW</span></label>
+    </div>
+    <div class="radio2" role="radiogroup" aria-label="Lado">
+      <label><input type="radio" name="side" value="buy" checked><span>▲ COMPRAR</span></label>
+      <label><input type="radio" name="side" value="sell"><span>▼ VENDER</span></label>
+    </div>
+    <label class="inp">TAMAÑO<input name="size" type="number" inputmode="decimal" min="0" step="any" required placeholder="0.01"></label>
+    <div class="hint" data-notional></div>
+    <p class="m-note">Solo IOC (a mercado con tope de deslizamiento): en esta fase no hay órdenes límite en reposo.</p>
+    <label class="chk"><input type="checkbox" name="reduceOnly"> SOLO REDUCIR</label>
+    <button class="btn" type="submit">ENVIAR PATA</button>
+  </form>
+
+  <form class="form" id="fClose" data-form="close" autocomplete="off" hidden>
+    <p class="m-note">Cierra la posición manual del activo en los dos venues. No toca la del bot ni la externa.</p>
+    <label class="inp">ACTIVO<select name="asset" class="assetSel" required></select></label>
+    <div class="hint" data-manualpos></div>
+    <label class="chk makerOpt" hidden><input type="checkbox" name="maker"> CERRAR CON PATA MAKER EN RISEX (si no se ejecuta, cierra a taker)</label>
+    <button class="btn" type="submit">CERRAR MANUAL</button>
+  </form>
+
+  <div class="result" id="mResult" hidden></div>
+</section>
+
+<section class="view" id="vAjustes">
+  <div class="m-sect"><span>RIESGO</span></div>
+  <form class="set" id="fSettings" autocomplete="off">
+    <label class="inp">APALANCAMIENTO (1–<span data-maxlev>25</span>)<input name="leverage" type="number" inputmode="numeric" min="1" max="25" step="1" required></label>
+    <label class="inp">TOPE POR PATA $<input name="maxLegNotionalUsd" type="number" inputmode="decimal" min="0" step="any" required></label>
+    <button class="btn" type="submit">GUARDAR</button>
+  </form>
+  <p class="m-note">El apalancamiento se aplica a los venues al arrancar el motor. El tope por pata solo frena órdenes que abren exposición; los cierres nunca se bloquean.</p>
+  <div class="result" id="sResult" hidden></div>
+</section>
+</main>
+</div>
+
+<nav class="m-nav" id="nav" hidden>
+  <button type="button" data-view="estado" class="on"><b>▤</b>ESTADO</button>
+  <button type="button" data-view="farmeo"><b>$</b>FARMEO</button>
+  <button type="button" data-view="oro"><b>Au</b>ORO</button>
+  <button type="button" data-view="carry"><b>%</b>CARRY</button>
+  <button type="button" data-view="control"><b>▶</b>CONTROL</button>
+  <button type="button" data-view="manual"><b>⇄</b>MANUAL</button>
+  <button type="button" data-view="ajustes"><b>⚙</b>AJUSTES</button>
+</nav>
+
+<script src="keys.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

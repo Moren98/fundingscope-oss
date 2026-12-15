@@ -1,0 +1,2 @@
+{"data":{"market_id":"17", "bids":[{"price":"4050.26", "quantity":"8.2142", "order_count":1}, {"price":"4049.16", "quantity":"10.604", "order_count":1}, {"price":"4049.11", "quantity":"0.0247", "order_count":1}], "asks":[{"price":"4050.38", "quantity":"5.7711", "order_count":1}, {"price":"4051.1", "quantity":"0.0247", "order_count":1}, {"price":"4051.34", "quantity":"0.0691", "order_count":1}], "total_bids":"54", "total_asks":"56"}
+,"request_id":"107079cb-e598-4e54-ae5c-c2225f1813bf"}

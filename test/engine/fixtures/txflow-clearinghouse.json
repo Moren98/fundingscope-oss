@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "code": 0,
+  "data": {
+    "assetPositions": [
+      {
+        "position": {
+          "coin": "XAU-USDC",
+          "asset": "51",
+          "entryPx": "4046.50",
+          "leverage": { "type": "Cross", "value": 10 },
+          "liquidationPx": "3700.1234",
+          "positionValue": "404.675000",
+          "szi": "-0.1",
+          "markPx": "4046.75"
+        },
+        "type": "OneWay"
+      },
+      {
+        "position": {
+          "coin": "WLD-USDC",
+          "asset": "26",
+          "entryPx": "0.4295",
+          "leverage": { "type": "Cross", "value": 10 },
+          "liquidationPx": "112.4283",
+          "positionValue": "9.880150",
+          "szi": "-23",
+          "markPx": "0.4295"
+        },
+        "type": "OneWay"
+      }
+    ],
+    "crossMarginSummary": { "accountValue": "2602.997002" },
+    "marginSummary": { "accountValue": "2602.997002", "totalMarginUsed": "0.000000" },
+    "crossMaintenanceMarginUsed": "1.500000"
+  }
+}

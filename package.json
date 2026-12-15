@@ -1,0 +1,19 @@
+{
+  "name": "fundingscope",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-exchange perpetual funding-rate explorer and arbitrage finder",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "engine": "node --env-file=.env server/engine/main.js",
+    "test": "node --test --experimental-test-coverage \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@msgpack/msgpack": "^3.0.0",
+    "ethers": "^6.13.4"
+  }
+}

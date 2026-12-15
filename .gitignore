@@ -1,0 +1,13 @@
+node_modules/
+.env
+data/history.json
+*.log
+.superpowers/
+data/engine.db*
+data/*.db*
+
+# capturas de respuestas reales de los venues (scripts/capture-fills.js)
+capture/
+
+# estado del script de despliegue (deploy/update.sh)
+.deploy-prev

@@ -1,0 +1,9 @@
+# el Dockerfile copia una lista explícita; esto evita además mandar secretos y datos al daemon
+.env
+.env.*
+*.log
+.git
+capture/
+data/*.db*
+node_modules
+.deploy-prev

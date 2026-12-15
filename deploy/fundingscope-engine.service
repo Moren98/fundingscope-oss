@@ -1,0 +1,20 @@
+# Servicio de usuario systemd del motor de farming.
+# Instalar en ~/.config/systemd/user/fundingscope-engine.service (ver deploy/DEPLOY.md).
+[Unit]
+Description=FundingScope farming engine (RISEx <-> TxFlow)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=NODE_ENV=production
+WorkingDirectory=%h/fundingscope
+ExecStart=/usr/bin/env node --env-file=.env server/engine/main.js
+Restart=always
+RestartSec=5
+# Parar NO cierra posiciones (SIGTERM = parada ordenada del motor). Margen para esperar operaciones en vuelo (30 s).
+TimeoutStopSec=45
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=default.target

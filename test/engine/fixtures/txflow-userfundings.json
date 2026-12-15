@@ -1,0 +1,15 @@
+{
+  "_note": "Captura real 2026-11-04 (scripts/capture-funding.js, POST api.txflow.com/info userFundings, offset 0 limit 50): las 5 filas de XAU mas recientes. fundingRate esta en PORCENTAJE (igual que activeAssetCtx.nodeCtx.funding); amount firmado, positivo = cobrado; szi con signo.",
+  "success": true,
+  "code": 0,
+  "data": {
+    "data": [
+      { "time": 1793797200000, "coin": "XAU", "usdc": "-0.0005053726137522334281933251", "szi": "0.01", "fundingRate": "0.00125", "amount": "-0.0005053726137522334281933251" },
+      { "time": 1793793600000, "coin": "XAU", "usdc": "-0.0005053444080185594788633649", "szi": "0.01", "fundingRate": "0.00125", "amount": "-0.0005053444080185594788633649" },
+      { "time": 1793782800000, "coin": "XAU", "usdc": "-0.0003823252505740574211121618", "szi": "-0.01", "fundingRate": "-0.00094800881376900444249677", "amount": "-0.0003823252505740574211121618" },
+      { "time": 1793779200000, "coin": "XAU", "usdc": "-0.0002891079387761192735915972", "szi": "-0.01", "fundingRate": "-0.00071868646288370970137306", "amount": "-0.0002891079387761192735915972" },
+      { "time": 1793775600000, "coin": "XAU", "usdc": "0.0028723756730769855200844176", "szi": "0.01", "fundingRate": "-0.0071384104914272024541544", "amount": "0.0028723756730769855200844176" }
+    ],
+    "hasMore": true
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FundingScope</title>
+  <meta name="description" content="Compare perpetual funding rates across DEXs and CEXs and find delta-neutral arbitrage opportunities in real time.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" data-link>
+      <img src="/favicon.svg" alt="" width="28" height="28">
+      <span>FundingScope</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Primary">
+      <a href="/" data-link data-route="home">Home</a>
+      <a href="/funding-explorer" data-link data-route="explorer">Funding explorer</a>
+      <a href="/calculator" data-link data-route="calculator">Calculator</a>
+      <span class="nav-soon" title="Coming soon">Arbitrage <em>Soon</em></span>
+      <span class="nav-soon" title="Coming soon">TWAP <em>Soon</em></span>
+    </nav>
+    <span class="live-dot" id="live-status" title="Data feed status">Live</span>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <strong>FundingScope</strong>
+      <p>Track funding rates across major perpetual DEXs and CEXs. Find the best arbitrage opportunities and maximise your yield.</p>
+    </div>
+    <p class="disclaimer">Not financial advice. Trade at your own risk. Data from public exchange APIs; rates can change every block.</p>
+  </footer>
+
+  <div id="modal-root"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

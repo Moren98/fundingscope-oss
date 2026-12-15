@@ -1,0 +1,37 @@
+# Motor de farming detrás de Traefik (red externa traefik-net), sin tocar la configuración de Traefik.
+# Uso, desde la raíz del repo (ver deploy/DEPLOY.md):
+#   docker compose --env-file .env -f deploy/docker-compose.yml up -d --build
+# Variables: todo lo del .env (claves, Telegram, topes) más FS_DOMAIN (host público de la mini app, p. ej. fs.tudominio).
+name: fundingscope # fija los nombres: imagen fundingscope-engine, contenedor fundingscope-engine-1, volumen fundingscope_engine-data
+services:
+  engine:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: always
+    stop_grace_period: 45s # el motor espera hasta 30 s a las operaciones en vuelo al parar
+    env_file:
+      - ../.env # configuración no secreta (FS_DOMAIN, topes, ...)
+      - path: /etc/fundingscope/secrets.env # claves y tokens, fuera del repo (chmod 600); gana sobre .env
+        required: false # sin él el motor arranca y se niega con un error claro de configuración (faltan las claves)
+    environment:
+      NODE_ENV: production
+      FS_ENGINE_HOST: 0.0.0.0 # solo alcanzable desde traefik-net: no se publica ningún puerto en el host
+      FS_ENGINE_PORT: "5180"
+      FS_ENGINE_DB: /data/engine.db
+    volumes:
+      - engine-data:/data
+    networks:
+      - traefik-net
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik-net
+      traefik.http.routers.fundingscope.rule: Host(`${FS_DOMAIN:?define FS_DOMAIN en .env}`)
+      traefik.http.routers.fundingscope.entrypoints: websecure
+      traefik.http.routers.fundingscope.tls.certresolver: le
+      traefik.http.services.fundingscope.loadbalancer.server.port: "5180"
+networks:
+  traefik-net:
+    external: true
+volumes:
+  engine-data:

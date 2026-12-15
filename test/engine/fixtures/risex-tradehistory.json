@@ -1,0 +1,86 @@
+{
+  "data": {
+    "market_id": "0",
+    "wallet_address": "0x1234512345123451234512345123451234512345",
+    "trades": [
+      {
+        "id": "0x000000040000115700000000018d7b380000000000000114-0x00000000000050bc00000000018d7b420000000000000001",
+        "market_id": "1",
+        "order_id": "0x00000000000050bc00000000018d7b420000000000000001",
+        "side": "BUY",
+        "price": "76758.4",
+        "size": "0.045593",
+        "fee": "1.04989371936",
+        "liquidity_indicator": "TAKER",
+        "time": "1793655105000000000",
+        "blockchain_data": {
+          "block_number": "26049346",
+          "tx_hash": "0x13c0f1ab5792b23144b15286c04765c092ec10a605c20ed7430164965c10d7d0",
+          "log_index": "0"
+        },
+        "is_liquidation": false,
+        "realized_pnl": "-1.04989371936",
+        "leverage": "25",
+        "margin_mode": 0,
+        "realized_pnl_percentage": "0",
+        "avg_price": "0",
+        "position_side": "BUY",
+        "is_otc": false,
+        "client_order_id": ""
+      },
+      {
+        "id": "0x0000001400001155000000000186f2880000000000000280-0x00000000000050be000000000186f29a00000000000000a1",
+        "market_id": "17",
+        "order_id": "0x00000000000050be000000000186f29a00000000000000a1",
+        "side": "SELL",
+        "price": "4061.44",
+        "size": "0.0025",
+        "fee": "0.00304608",
+        "liquidity_indicator": "TAKER",
+        "time": "1793226905000000000",
+        "blockchain_data": {
+          "block_number": "25621146",
+          "tx_hash": "0x525b9f3dc4f0cf7af1e947c1b7527b02f53b3485490d46bea46f17e326e5588e",
+          "log_index": "160"
+        },
+        "is_liquidation": false,
+        "realized_pnl": "-0.00519608",
+        "leverage": "20",
+        "margin_mode": 0,
+        "realized_pnl_percentage": "-1.023278438323117445",
+        "avg_price": "4062.3",
+        "position_side": "BUY",
+        "is_otc": false,
+        "client_order_id": "7043154220250942173"
+      },
+      {
+        "id": "0x0000000000001157000000000186f0fd0000000000000080-0x00000000000050bc000000000186f0fd0000000000000115",
+        "market_id": "17",
+        "order_id": "0x00000000000050bc000000000186f0fd0000000000000115",
+        "side": "BUY",
+        "price": "4062.3",
+        "size": "0.0025",
+        "fee": "0.003046725",
+        "liquidity_indicator": "TAKER",
+        "time": "1793226492000000000",
+        "blockchain_data": {
+          "block_number": "25620733",
+          "tx_hash": "0x3e3e6e4ac2fd312f66a314af492a670064a7ca0fc336d560c52aff85ad06b1d1",
+          "log_index": "276"
+        },
+        "is_liquidation": false,
+        "realized_pnl": "-0.003046725",
+        "leverage": "20",
+        "margin_mode": 0,
+        "realized_pnl_percentage": "0",
+        "avg_price": "0",
+        "position_side": "BUY",
+        "is_otc": false,
+        "client_order_id": "7677865245422050258"
+      }
+    ],
+    "page": 1,
+    "has_next_page": true
+  },
+  "request_id": "eaedf056-b131-4136-9486-b8ca58b2a732"
+}

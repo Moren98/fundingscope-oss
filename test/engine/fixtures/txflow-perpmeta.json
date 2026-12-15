@@ -1,0 +1,146 @@
+{
+  "data": {
+    "universe": [
+      {
+        "name": "BTC-USDC",
+        "currencyType": "usdc",
+        "baseCurrency": "BTC",
+        "quoteCurrency": "USDC",
+        "basePrecision": "0.0001",
+        "quotePrecision": "0.01",
+        "szDecimals": 4,
+        "maxLeverage": 75,
+        "tokens": [
+          2,
+          1
+        ],
+        "index": 1,
+        "priceTick": "0.1",
+        "pricePrecision": "0.1",
+        "bookTicks": [
+          "0.1",
+          "1",
+          "10"
+        ],
+        "maxLimitOrderSize": 1000,
+        "maxMarketOrderSize": 100,
+        "haltTrading": false,
+        "onlyIsolated": false,
+        "delisted": false,
+        "useNotionalMargin": true
+      },
+      {
+        "name": "XAUT-USDC",
+        "currencyType": "usdc",
+        "baseCurrency": "XAUT",
+        "quoteCurrency": "USDC",
+        "basePrecision": "0.001",
+        "quotePrecision": "0.01",
+        "szDecimals": 3,
+        "maxLeverage": 60,
+        "tokens": [
+          47,
+          1
+        ],
+        "index": 46,
+        "priceTick": "0.1",
+        "pricePrecision": "0.1",
+        "bookTicks": [
+          "0.1",
+          "1",
+          "10"
+        ],
+        "maxLimitOrderSize": 525,
+        "maxMarketOrderSize": 105,
+        "haltTrading": false,
+        "onlyIsolated": false,
+        "delisted": false,
+        "useNotionalMargin": true
+      },
+      {
+        "name": "XAU-USDC",
+        "currencyType": "usdc",
+        "baseCurrency": "XAU",
+        "quoteCurrency": "USDC",
+        "basePrecision": "0.001",
+        "quotePrecision": "0.01",
+        "szDecimals": 3,
+        "maxLeverage": 60,
+        "tokens": [
+          52,
+          1
+        ],
+        "index": 51,
+        "priceTick": "0.01",
+        "pricePrecision": "0.01",
+        "bookTicks": [
+          "0.01",
+          "0.1",
+          "1"
+        ],
+        "maxLimitOrderSize": 10000,
+        "maxMarketOrderSize": 1000,
+        "haltTrading": false,
+        "onlyIsolated": false,
+        "delisted": false,
+        "useNotionalMargin": true
+      },
+      {
+        "name": "CL-USDC",
+        "currencyType": "usdc",
+        "baseCurrency": "CL",
+        "quoteCurrency": "USDC",
+        "basePrecision": "0.01",
+        "quotePrecision": "0.01",
+        "szDecimals": 2,
+        "maxLeverage": 25,
+        "tokens": [
+          54,
+          1
+        ],
+        "index": 53,
+        "priceTick": "0.01",
+        "pricePrecision": "0.01",
+        "bookTicks": [
+          "0.01",
+          "0.1",
+          "1"
+        ],
+        "maxLimitOrderSize": 285714,
+        "maxMarketOrderSize": 1000,
+        "haltTrading": false,
+        "onlyIsolated": false,
+        "delisted": false,
+        "useNotionalMargin": true
+      },
+      {
+        "name": "BZ-USDC",
+        "currencyType": "usdc",
+        "baseCurrency": "BZ",
+        "quoteCurrency": "USDC",
+        "basePrecision": "0.01",
+        "quotePrecision": "0.01",
+        "szDecimals": 2,
+        "maxLeverage": 20,
+        "tokens": [
+          66,
+          1
+        ],
+        "index": 65,
+        "priceTick": "0.01",
+        "pricePrecision": "0.01",
+        "bookTicks": [
+          "0.01",
+          "0.1",
+          "1"
+        ],
+        "maxLimitOrderSize": 185140,
+        "maxMarketOrderSize": 1000,
+        "haltTrading": false,
+        "onlyIsolated": false,
+        "delisted": false,
+        "useNotionalMargin": false
+      }
+    ]
+  }
+}

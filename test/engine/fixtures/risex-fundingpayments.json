@@ -1,0 +1,52 @@
+{
+  "data": {
+    "account": "0x1234512345123451234512345123451234512345",
+    "records": [
+      {
+        "market_id": "1",
+        "funding_payment": "-0.067931591092984813",
+        "position_size": "0.045593",
+        "block_number": "0",
+        "block_time": "1793707200000000000",
+        "tx_hash": "",
+        "side": "long",
+        "funding_rate": "-0.000019347351319402",
+        "is_settled": false,
+        "funding_rate_8h": "",
+        "trade_side": "",
+        "entry_type": "funding"
+      },
+      {
+        "market_id": "1",
+        "funding_payment": "0.045113689286154635",
+        "position_size": "0.045593",
+        "block_number": "0",
+        "block_time": "1793703600000000000",
+        "tx_hash": "",
+        "side": "long",
+        "funding_rate": "0.000012845074117741",
+        "is_settled": false,
+        "funding_rate_8h": "",
+        "trade_side": "",
+        "entry_type": "funding"
+      },
+      {
+        "market_id": "1",
+        "funding_payment": "0.033529998738337902",
+        "position_size": "0.045593",
+        "block_number": "0",
+        "block_time": "1793700000000000000",
+        "tx_hash": "",
+        "side": "long",
+        "funding_rate": "0.000009554782819646",
+        "is_settled": false,
+        "funding_rate_8h": "",
+        "trade_side": "",
+        "entry_type": "funding"
+      }
+    ],
+    "page": 1,
+    "has_next_page": false
+  },
+  "request_id": "39e3ad76-fe9e-4c75-afb6-148efb10d250"
+}
