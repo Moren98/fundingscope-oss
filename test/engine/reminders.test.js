@@ -16,13 +16,8 @@ function setup({ defaults = ONE, store = openStore(':memory:'), failAlert = fals
   return { r, clock, sent, store };
 }
 
-test('the seeded reminders are the reports, the taker-close review, the 5-dic cycles review and the GitHub token', () => {
-  const ids = DEFAULT_REMINDERS.map((d) => d.id);
-  assert.deepEqual(ids, ['informes-bandas', 'grabacion-libros', 'revision-remate-xau', 'revision-ciclos-5dic', 'token-github']);
-  assert.ok(DEFAULT_REMINDERS[2].body.includes('bandMaxCostBps') && DEFAULT_REMINDERS[2].dueTs === Date.UTC(2026, 10, 20, 8));
-  assert.ok(DEFAULT_REMINDERS[3].body.includes('se remata a taker') && DEFAULT_REMINDERS[3].dueTs === Date.UTC(2026, 11, 5, 8));
-  assert.ok(DEFAULT_REMINDERS[0].body.includes('scout-report-vps.sh') && DEFAULT_REMINDERS[0].body.includes('diagnose-vps-detalle.sh'));
-  assert.ok(DEFAULT_REMINDERS[1].body.includes('export-record-vps.sh'));
+test('no reminder is seeded by default: each operator adds their own', () => {
+  assert.deepEqual(DEFAULT_REMINDERS, []);
 });
 
 test('a reminder is listed before it is due, and marked due when the day comes', () => {

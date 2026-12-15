@@ -54,7 +54,7 @@ Comprueba que la mini app existente sigue respondiendo igual que antes.
 2. Crea `~/fundingscope/.env` en el VPS (el operador pega los valores él mismo) a partir de `.env.example`:
    `FS_TG_BOT_TOKEN`, `FS_TG_CHAT_IDS`, `FS_TG_WEBAPP_URL`, `FS_TXFLOW_ACCOUNT`, `FS_TXFLOW_AGENT_KEY`, `FS_RISEX_ACCOUNT`,
    `FS_RISEX_SIGNER_KEY`, y los topes. **Sube** `FS_MAX_LEG_NOTIONAL_USD` y `FS_MAX_LEVERAGE` (los valores de prueba 50 y 3 no
-   sirven para la estrategia con 4.000 $ por venue; mira `.env.example`).
+   sirven para operar la estrategia; ajústalos a tu capital y mira `.env.example`).
 3. Permisos estrictos:
 
 ```bash

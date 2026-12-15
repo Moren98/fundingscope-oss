@@ -119,7 +119,7 @@ export function validateConfig(c) {
   return c;
 }
 
-// Estrategia de arbitraje de spread (spec §5.6). Los valores por defecto están pensados para 4.000 $ por venue a 10x.
+// Estrategia de arbitraje de spread (spec §5.6). Valores por defecto de partida: ajústalos a tu capital y a tus datos.
 export const SPREAD_DEFAULTS = {
   size: 0.01, // XAU por pata (~40 $ de nocional; cabe en el tope de prueba de 50 $). Súbelo a mano cuando el paper convenza
   targetPct: 100, // % de las comisiones de ida y vuelta a recuperar antes de cerrar
