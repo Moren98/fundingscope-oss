@@ -161,10 +161,17 @@ test('una precarga colgada no frena la orden más allá de su vida', async () =>
   venue.calls.nonceHang = true;
   void client.prefetchNonce();
   setTimeout(() => { venue.calls.nonceHang = false; }, 10); // las lecturas siguientes ya responden
-  const t = {};
-  const res = await client.placeOrder(order(), t); // espera como mucho el TTL y relee
-  assert.equal(res.status, 'FILLED');
-  assert.equal(t.noncePre, 0);
+  // El temporizador del TTL va con unref (no retiene el proceso): en el motor siempre hay otros handles vivos
+  // (HTTP, intervalos). Aquí no, y Node 22 cancelaría la prueba con el bucle vacío: lo mantenemos vivo a mano.
+  const keepAlive = setTimeout(() => {}, 1_000);
+  try {
+    const t = {};
+    const res = await client.placeOrder(order(), t); // espera como mucho el TTL y relee
+    assert.equal(res.status, 'FILLED');
+    assert.equal(t.noncePre, 0);
+  } finally {
+    clearTimeout(keepAlive);
+  }
 });
 
 test('un estado de nonce precargado ilegible se descarta y se relee', async () => {
